@@ -1,10 +1,11 @@
 import type { Post } from './types';
 import { authors } from './authors';
 import { post as seoAgencyCost } from './posts/how-much-does-seo-cost-for-an-agency';
+import { post as optimizeBlogPage } from './posts/how-to-optimize-blog-page-for-ai-and-seo';
 
 // Every blog post. To publish a new one, add a file in ./posts and list it here;
 // its page, the blog index and the sitemap pick it up automatically.
-export const posts: Post[] = [seoAgencyCost].sort((a, b) => b.published.localeCompare(a.published));
+export const posts: Post[] = [seoAgencyCost, optimizeBlogPage].sort((a, b) => b.published.localeCompare(a.published));
 
 export const getPost = (slug: string) => posts.find(p => p.slug === slug);
 
