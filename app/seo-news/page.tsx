@@ -3,7 +3,7 @@ import { getAuthor, siteUrl } from '../../components/blog/posts';
 import { HomeCrumb } from '../../components/home-crumb';
 import { TopicFilter } from '../../components/blog/topic-filter';
 import { newsOrder } from '../../components/news/articles';
-import { newsPublished, newsTopics, type NewsMeta } from '../../components/news/news-meta';
+import { newsTopics, newsUpdated, publishedOn, type NewsMeta } from '../../components/news/news-meta';
 import { formatUpdateDate, updatePath, updates } from '../../components/algo/updates';
 
 // SEO news collection page (/seo-news), laid out like the blog index: topic pills that filter the story grid,
@@ -44,7 +44,7 @@ function Schema() {
         url,
         name: 'SEO News',
         description,
-        dateModified: newsPublished,
+        dateModified: newsUpdated,
         isPartOf: { '@id': `${siteUrl}/#website` },
         mainEntity: {
           '@type': 'ItemList',
@@ -84,7 +84,7 @@ export default function SeoNews() {
           <div className="bx-author">
             <img src={author.photo} alt="" width="44" height="44" loading="lazy" />
             <span className="bx-author-name"><b>{author.name}</b>{author.headline}</span>
-            <span className="bx-date"><Calendar /><time dateTime={newsPublished}>{formatUpdateDate(newsPublished)}</time></span>
+            <span className="bx-date"><Calendar /><time dateTime={publishedOn(m)}>{formatUpdateDate(publishedOn(m))}</time></span>
           </div>
         </div>
       </a> }))}
