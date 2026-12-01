@@ -1,5 +1,5 @@
 import type { Post } from '../blog/types';
-import { newsMeta, newsPublished, type NewsMeta } from './news-meta';
+import { newsMeta, publishedOn, type NewsMeta } from './news-meta';
 
 // Bodies of the SEO news stories on /seo-news/<slug>, keyed by slug. Each story becomes a Post and is shown with
 // the same article template as the blog (components/article/article-page.tsx). Facts and links are in each story's
@@ -10,6 +10,253 @@ type Story = Pick<Post, 'takeaways' | 'toc' | 'faqs'> & { readTime: string; sour
 const A = ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>;
 
 const stories: Record<string, Story> = {
+  'search-console-ai-overviews-clicks-data': {
+    readTime: '6 min read',
+    takeaways: [
+      'On 1 December 2026, Google began showing clicks and click-through rate for AI Overviews and AI Mode in Search Console, alongside impressions.',
+      'Query groups and an AI impression share metric are coming over the next few weeks, and a combined web, social and video dashboard is rolling out gradually.',
+      'Google says half of sites with daily AI feature impressions see a higher click-through rate there than in Search overall, which also means half do not.',
+      'A UK competition rule requires Google to provide AI click and engagement metrics by 3 December 2026.',
+    ],
+    toc: [
+      { id: 'what-google-added', label: 'What Google added' },
+      { id: 'query-groups', label: 'Query groups and impression share' },
+      { id: 'cross-property', label: 'The cross-property dashboard' },
+      { id: 'why-now', label: 'The UK deadline' },
+      { id: 'seo-impact', label: 'What it changes for SEO' },
+      { id: 'what-to-do', label: 'What to do this week' },
+      { id: 'faq', label: 'Frequently asked questions' },
+    ],
+    faqs: [
+      { question: 'Does Search Console show clicks from AI Overviews now?', answer: 'Yes. Google said on 1 December 2026 that sites globally can see clicks and click-through rate from AI Overviews and AI Mode, alongside impressions. If your report does not show them yet, check again over the coming days.' },
+      { question: 'Can I see the queries behind my AI clicks?', answer: 'Google has announced query groups for Search AI features, rolling out over the coming weeks. It has not announced a report listing every individual query.' },
+      { question: 'Is the AI click data only for UK sites?', answer: 'No. A UK rule sets a 3 December 2026 deadline, but Google says clicks and click-through rate are available to sites globally.' },
+    ],
+    sources: [
+      { label: 'Google: Build your audience and measure performance with new Search updates (1 December 2026)', href: 'https://blog.google/products-and-platforms/products/search/discovery-updates-insights/' },
+      { label: 'Google Search Central Blog: How to be heard within the AI search conversation', href: 'https://developers.google.com/search/blog/2026/12/the-ai-search-conversation' },
+      { label: 'Search Console Help: Property groups', href: 'https://support.google.com/webmasters/answer/18965102' },
+      { label: 'Competition and Markets Authority: Publisher conduct requirement (PDF)', href: 'https://assets.publishing.service.gov.uk/media/6a7195d7aec8358a34958bfa/Publisher_CR_4_Aug_2026.pdf' },
+      { label: 'Search Engine Roundtable: Generative AI click, query and impression share data', href: 'https://www.seroundtable.com/google-search-console-generative-ai-data-42650.html' },
+    ],
+    body: <>
+      <section id="what-google-added">
+        <h2>What Google added</h2>
+        <p>Google has started showing click data for AI Overviews and AI Mode in Search Console. Announced on 1 December 2026, the change adds clicks and average click-through rate (CTR) to the Generative AI performance report, next to the impressions it already showed. Google says sites globally can see the new metrics from that day.</p>
+        <p>This closes the biggest gap in the report. Since it <A href="https://support.google.com/webmasters/answer/16984139">expanded to all websites</A> at the end of August, you could see how often your pages appeared in Google’s AI features, but not whether anyone clicked through.</p>
+        <p>If you do not see the columns yet, give it a few days. When we checked, the English help page for the report still described impressions only, so documentation and individual accounts may be catching up.</p>
+      </section>
+      <section id="query-groups">
+        <h2>Query groups and AI impression share are next</h2>
+        <p>Two further additions are on the way. Google says query groups for Search AI features will roll out over the coming weeks, giving you a view of the themes your pages appear for. It will also show AI impression share, meaning how often your site shows up in AI features for those query groups.</p>
+        <p>Search Engine Roundtable reports that impression share appears as one of five ranges, from 0 to 20% up to 80 to 100%, and only for query groups with more than 100 impressions. We could not confirm those two details in the Google pages we reviewed, so check them against your own report when it arrives.</p>
+        <p>Query groups are not the same as a full query export. Nothing Google announced suggests you will get a list of every prompt that led to your site, so plan your reporting around topics.</p>
+      </section>
+      <section id="cross-property">
+        <h2>A combined dashboard for web, social and video</h2>
+        <p>Google is also rolling out a cross-property view in Search Console. It brings together how your website and your social and video channels perform in Search, including a view for generative AI features. The rollout is gradual, so some accounts will get it later than others.</p>
+        <p>According to Google’s help page, Search Console creates property groups automatically using patterns and name matching. The default date range is 28 days. Properties that lose verification drop out of the combined charts until you verify them again, so confirm that each channel you care about is connected and verified.</p>
+      </section>
+      <section id="why-now">
+        <h2>Why the timing matters: a UK deadline</h2>
+        <p>The release lands two days before a regulatory date. The UK Competition and Markets Authority’s publisher conduct requirement gives Google until 3 December 2026 to comply, including transparency metrics for search AI features such as impressions, clicks and CTR. The requirement describes those figures as aggregated across features such as AI Overviews and AI Mode.</p>
+        <p>Google has a further three months to build a page-level control under the same rule. Although the requirement is a UK measure, Google is making the new Search Console metrics available globally.</p>
+      </section>
+      <section id="seo-impact">
+        <h2>What the data changes for SEO</h2>
+        <p>Until now, most teams judged AI visibility by impressions, third-party prompt tracking and referral analytics. Clicks let you test a more useful question: which pages earn a visit after Google has already summarised an answer?</p>
+        <p>Google shared two early figures. Among sites with daily impressions in Search AI features, 50% see a higher CTR from those features than from Search overall. Nearly a third of clicks from AI features also go to a site the searcher had not visited from Search in the past year.</p>
+        <p>Read both with care. The first figure means the other half of those sites do not see a higher rate, and Google did not say how large the gap is in either direction. The announcement also gives no figure for how total clicks compare with a results page without AI features, so it does not settle the debate about AI answers and lost traffic.</p>
+        <h3>For publishers and content sites</h3>
+        <p>Compare informational pages with high AI impressions but few clicks against pages that win clicks. Look at what the second group offers that a summary cannot, such as original data, hands-on testing, tools or detailed examples. Google’s companion post makes the same point about content that is not generic.</p>
+        <h3>For online stores and local businesses</h3>
+        <p>Split product, category and location pages before drawing conclusions. A site-wide CTR can hide a strong result on one template and a weak one on another. December demand also swings sharply for retailers, so a short window may reflect the season more than your content.</p>
+      </section>
+      <section id="what-to-do">
+        <h2>What to do this week</h2>
+        <p>These steps are our recommendations, not Google requirements.</p>
+        <ul className="post-list">
+          <li><b>Export a baseline.</b> Save the first available AI clicks, impressions and CTR by page, and note the date range.</li>
+          <li><b>Mark known data problems.</b> Exclude 9 to 11 November from impression comparisons because of the <A href="/seo-news/search-console-generative-ai-report-bug">logging error Google confirmed</A>.</li>
+          <li><b>Group pages by type.</b> Compare guides, products, categories and service pages separately.</li>
+          <li><b>Find the gaps.</b> List pages with plenty of AI impressions and unusually low CTR, then check whether the title, opening answer and page offer give a reason to visit.</li>
+          <li><b>Connect clicks to outcomes.</b> Use your analytics to check what visitors do after landing on those pages. Do not assume Search Console clicks and analytics sessions will match.</li>
+          <li><b>Hold big conclusions.</b> Wait for several full weeks of data, especially with a <A href="/seo-news/google-preannounces-december-2026-core-update">December core update</A> pre-announced.</li>
+        </ul>
+        <p>Google says its generative AI features are built on its core ranking and quality systems, so normal SEO work still applies. Our <A href="/learn-seo/ai-seo">AI SEO guide</A> covers the foundations, and this walkthrough shows <A href="/blog/how-to-optimize-blog-page-for-ai-and-seo">how to optimise a blog page for AI and SEO</A>.</p>
+        <p>Our takeaway: this is the first chance to judge Google’s AI features by visits as well as visibility. Use the first month to build a clean record, then decide which pages deserve rework.</p>
+      </section>
+    </>,
+  },
+
+  'google-favorites-preferred-sources-follow': {
+    readTime: '5 min read',
+    takeaways: [
+      'On 1 December 2026, Google combined Preferred Sources in Search and Follow in Discover into one feature called Favorites.',
+      'A Favorite applies across Top Stories, AI features in Search and Discover, and existing Follows and Preferred Sources move over automatically.',
+      'Search profiles are now rolling out worldwide for eligible creators and publishers, with insights to follow.',
+      'Google reports that Preferred Sources usage grew more than 7x this year and that people are twice as likely to click through to them.',
+    ],
+    toc: [
+      { id: 'what-changed', label: 'What changed' },
+      { id: 'publisher-view', label: 'What site owners get' },
+      { id: 'search-profiles', label: 'Search profiles go global' },
+      { id: 'seo-impact', label: 'What it means for SEO' },
+      { id: 'what-to-do', label: 'What to do now' },
+      { id: 'faq', label: 'Frequently asked questions' },
+    ],
+    faqs: [
+      { question: 'What happens to my existing Preferred Sources and Follows?', answer: 'Google says the choices people already made through Follow or Preferred Sources automatically become Favorites.' },
+      { question: 'Who can claim a Google Search profile?', answer: 'Google’s help page requires at least 10,000 followers or subscribers on YouTube, Instagram, X or TikTok, and the person must be 18 or older.' },
+      { question: 'Does creating a Search profile improve rankings?', answer: 'No. Google’s help page says creating a profile does not affect ranking. Separately, people who favourite your profile may see more of the content linked to it.' },
+    ],
+    sources: [
+      { label: 'Google: Build your audience and measure performance with new Search updates (1 December 2026)', href: 'https://blog.google/products-and-platforms/products/search/discovery-updates-insights/' },
+      { label: 'Google Search Central Blog: How to be heard within the AI search conversation', href: 'https://developers.google.com/search/blog/2026/12/the-ai-search-conversation' },
+      { label: 'Google Search Help: Create a new Search profile', href: 'https://support.google.com/websearch/answer/16904498' },
+      { label: 'Google Search Central: Latest documentation updates', href: 'https://developers.google.com/search/updates' },
+      { label: 'Search Engine Roundtable: Google Favorites combines Preferred Sources and Follow', href: 'https://www.seroundtable.com/google-favorites-combines-preferred-sources-and-follow-42647.html' },
+    ],
+    body: <>
+      <section id="what-changed">
+        <h2>What changed</h2>
+        <p>Google has merged two audience features into one. Announced on 1 December 2026, Favorites combines Preferred Sources in Search with Follow in Discover, so a reader only has to choose a site once.</p>
+        <p>Google says that choice applies across Top Stories, AI features in Search and Discover. People who had already followed a source or picked it as a Preferred Source do not need to repeat the step, because those selections become Favorites automatically.</p>
+        <p>The change follows a few related moves this year. Google extended Preferred Sources to AI Mode and AI Overviews in May, added a custom Preferred Sources button for websites in August, and removed its guidance on the Discover Follow feature on 19 November.</p>
+      </section>
+      <section id="publisher-view">
+        <h2>What site owners get</h2>
+        <p>Google’s Search Central post says websites can offer a Favorite button so visitors can signal they want to see more of that site’s content. Google’s search documentation covers how to add it.</p>
+        <p>According to Google, content from a favourited site is more likely to appear as a supporting link in AI Mode and AI Overviews for that user, and the link can carry a Favorite badge. This is a personal effect. It applies to people who made the choice and is not a general ranking boost for everyone else.</p>
+        <p>Google also shared usage figures. Preferred Sources use has grown more than seven times this year, and people are twice as likely to click through to a source they have chosen. The announcement does not break these numbers down by country, site size or topic, so do not expect the same lift on every site.</p>
+      </section>
+      <section id="search-profiles">
+        <h2>Search profiles roll out worldwide</h2>
+        <p>The same announcement expands Search profiles, which were previously limited to the United States, Canada, India and Brazil. Eligible creators and publishers around the world can now claim theirs.</p>
+        <p>Eligibility is not open to everyone. Google’s help page asks for at least 10,000 followers or subscribers on one of YouTube, Instagram, X or TikTok, and applicants must be 18 or older. An eligible brand can have up to 10 profiles.</p>
+        <p>The help page is clear that creating a profile does not affect ranking. Google does say that people who favourite a profile may see more of the content linked to it across Search. Insights inside Search profiles are described as coming soon, with no exact date.</p>
+      </section>
+      <section id="seo-impact">
+        <h2>What it means for SEO</h2>
+        <p>Favorites gives loyal readers a direct way to influence what they see. That makes returning audiences more valuable, because a visitor who trusts your site can now carry that preference into AI answers as well as news results and Discover.</p>
+        <h3>Publishers and creators</h3>
+        <p>Sites that rely on Top Stories or Discover have the most to gain. One clear request to readers now covers several surfaces, which is simpler than asking them to follow you in one place and prefer you in another.</p>
+        <h3>Businesses with smaller audiences</h3>
+        <p>A local company or online store may not qualify for a Search profile, but its website can still matter to repeat customers. The practical goal is the same: publish something people want to return for, such as buying guides, price explanations or local advice.</p>
+        <h3>Measurement</h3>
+        <p>The announcement did not describe a report showing how many people have favourited your website. Google has launched <A href="/seo-news/search-console-ai-overviews-clicks-data">AI click data in Search Console</A> on the same day, but that data does not isolate visits caused by Favorites, based on what Google has published so far.</p>
+      </section>
+      <section id="what-to-do">
+        <h2>What to do now</h2>
+        <p>These are our recommendations rather than requirements from Google.</p>
+        <ul className="post-list">
+          <li><b>Audit your buttons.</b> Find any “Follow us on Google” or “Preferred source” prompts on your site and check them against Google’s current documentation before changing code.</li>
+          <li><b>Test on mobile.</b> Confirm that the button or link works for a signed-in user and leads to the correct domain.</li>
+          <li><b>Ask at the right moment.</b> Place the request after a useful article or tool result, not in a pop-up that blocks the page.</li>
+          <li><b>Claim your profile if eligible.</b> Check the follower threshold, then make sure the name, images and linked accounts match your brand.</li>
+          <li><b>Keep it honest.</b> Google’s guidance warns against undisclosed paid praise, and platform rules still apply to anything you publish or promote.</li>
+          <li><b>Record a baseline.</b> Note current Discover traffic and branded search clicks so you can spot changes later.</li>
+        </ul>
+        <p>If you are building content that earns repeat visits, our guide to <A href="/blog/how-to-optimize-blog-page-for-ai-and-seo">optimising a blog page for AI and SEO</A> is a good starting point, and the <A href="/learn-seo/ai-seo">AI SEO guide</A> covers how to earn citations in AI answers.</p>
+        <p>Our takeaway: Favorites rewards the audience you have already earned. Add the prompt, but spend most of the effort on giving readers a reason to press it.</p>
+      </section>
+    </>,
+  },
+
+  'google-404-errors-sitemap-guidance-update': {
+    readTime: '5 min read',
+    takeaways: [
+      'Google expanded its documentation on 404 errors and sitemaps on 27 November 2026.',
+      'Real 404 and 410 responses are expected, do not trigger a manual action and do not harm a site’s overall indexing or ranking.',
+      'Google treats 404 and 410 the same for indexing, although a 410 generally leads to less frequent crawling.',
+      'Nested sitemap index files are not supported, and HTML sitemaps cannot be submitted in Search Console.',
+    ],
+    toc: [
+      { id: 'what-changed', label: 'What changed' },
+      { id: 'ignore-or-fix', label: 'When to ignore or fix a 404' },
+      { id: 'crawl-budget', label: '404, 410 and crawl budget' },
+      { id: 'sitemaps', label: 'Sitemap clarifications' },
+      { id: 'seo-impact', label: 'What it means for your site' },
+      { id: 'what-to-do', label: 'A practical checklist' },
+      { id: 'faq', label: 'Frequently asked questions' },
+    ],
+    faqs: [
+      { question: 'Do 404 errors hurt Google rankings?', answer: 'Google says a 404 or 410 for a page that no longer exists, or never existed, is expected. It does not trigger a manual action or harm the site’s overall indexing or ranking. A page removed by mistake is still a problem for that page.' },
+      { question: 'Should I use a 410 instead of a 404?', answer: 'Either is valid. Google treats them the same for indexing. A 410 generally leads to less frequent crawling.' },
+      { question: 'Should I block 404 URLs in robots.txt?', answer: 'No. Google needs to crawl a removed URL to see its 404 or 410 status, and blocking it prevents that.' },
+    ],
+    sources: [
+      { label: 'Google: Troubleshoot crawling errors', href: 'https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors' },
+      { label: 'Google: Build and submit a sitemap', href: 'https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap' },
+      { label: 'Google: Manage your sitemaps with a sitemap index file', href: 'https://developers.google.com/search/docs/crawling-indexing/sitemaps/large-sitemaps' },
+      { label: 'Google Search Central: Latest documentation updates', href: 'https://developers.google.com/search/updates' },
+      { label: 'Search Engine Roundtable: Google on when to fix 404 errors', href: 'https://www.seroundtable.com/google-404-and-sitemaps-docs-42634.html' },
+    ],
+    body: <>
+      <section id="what-changed">
+        <h2>What changed</h2>
+        <p>Google updated its crawling and sitemap documentation on 27 November 2026, with much fuller advice on when a 404 error needs attention. The headline message is reassuring: many 404s in Search Console require no action at all.</p>
+        <p>The documentation changelog describes expanded 404 guidance covering when to ignore errors, how they affect crawl budget, how to handle sitemaps and which mistakes to avoid. A second entry says Google moved still-relevant advice from 2005 blog posts into its sitemap documentation.</p>
+        <p>This is a documentation update, not an announced change to how Google ranks pages.</p>
+      </section>
+      <section id="ignore-or-fix">
+        <h2>When to ignore a 404 and when to fix it</h2>
+        <p>Google says returning a 404 or 410 for a page that no longer exists, or never existed, is expected. It will not trigger a manual action or harm your site’s overall indexing or ranking. Once you know a page was not removed or moved by mistake, any further action is a user experience and business decision.</p>
+        <div className="post-table"><table style={{ minWidth: 0 }}>
+          <thead><tr><th>Situation</th><th>Suggested action</th></tr></thead>
+          <tbody>
+            <tr><td>Page removed by mistake</td><td>Restore it.</td></tr>
+            <tr><td>Page moved to a new URL</td><td>Add a 301 redirect to the new address.</td></tr>
+            <tr><td>Removed page with an equivalent replacement</td><td>Redirect to that replacement.</td></tr>
+            <tr><td>Common misspelling of a live URL that gets real traffic</td><td>Redirect it to the correct page.</td></tr>
+            <tr><td>Removed page with no replacement</td><td>Keep returning 404 or 410.</td></tr>
+            <tr><td>Unknown URL that never existed</td><td>Generally ignore it.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Old URLs that still receive visits from external links sit in a grey area. Google leaves that call to you, so weigh the traffic and whether you have a page that truly answers the visitor’s need.</p>
+        <h3>Avoid creating soft 404s</h3>
+        <p>Redirecting every removed page to the home page may look tidy, but Google treats this, along with placeholder content, as a soft 404. A soft 404 is a page that reads like an error while returning a success response. You can find these in the Page indexing report and test a suspect URL with URL Inspection.</p>
+        <p>A custom error page is still worthwhile because it helps visitors find their way. It should keep the 404 status code.</p>
+      </section>
+      <section id="crawl-budget">
+        <h2>404, 410 and crawl budget</h2>
+        <p>Google says 404 and 410 responses do not lower your site’s crawl capacity, and known 404 URLs do not meaningfully consume crawl budget. Server errors and 429 responses are different, because they can reduce how much Google crawls.</p>
+        <p>For indexing, Google treats 404 and 410 the same. The difference is crawl frequency, as a 410 generally leads to fewer return visits. Google may still check a removed URL occasionally.</p>
+        <p>Do not block removed URLs in robots.txt to hide the errors. Googlebot has to crawl a URL to see that it is gone, and a block stops it from reading the status code.</p>
+      </section>
+      <section id="sitemaps">
+        <h2>Sitemap clarifications</h2>
+        <ul className="post-list">
+          <li>A single sitemap is limited to 50,000 URLs or 50MB uncompressed. Compression with gzip is optional.</li>
+          <li>A sitemap index file cannot point to another sitemap index file.</li>
+          <li>An HTML sitemap can help people and crawlers, but it cannot be submitted in Search Console.</li>
+          <li>Google ignores the priority and changefreq values.</li>
+          <li>Google uses lastmod when it is consistently and verifiably accurate. It should reflect a significant change, not a refreshed copyright year.</li>
+          <li>Leaving a URL out of a sitemap does not stop Google crawling or indexing it if it is linked elsewhere. Use noindex when a page should stay out of results.</li>
+        </ul>
+      </section>
+      <section id="seo-impact">
+        <h2>What it means for your site</h2>
+        <p>The guidance should help teams spend less time chasing harmless error counts. This matters most for online stores, marketplaces, job boards and publishers, where pages expire constantly and a large 404 total is often normal.</p>
+        <p>The risk is in the exceptions. A deleted category, a broken migration or a popular old URL can sit inside thousands of harmless entries. Sort by business value, using internal links, backlinks, past clicks and conversions, instead of treating every row equally.</p>
+        <p>For local business sites, check old service and location pages after any redesign. Those addresses are often linked from directories and partner websites.</p>
+      </section>
+      <section id="what-to-do">
+        <h2>A practical checklist</h2>
+        <p>The order below is our recommendation.</p>
+        <ul className="post-list">
+          <li>Export the “Not found” URLs from the Page indexing report.</li>
+          <li>Flag any that had traffic, backlinks or sales, then restore or redirect those with a true equivalent.</li>
+          <li>Remove dead URLs from your XML sitemaps and fix internal links that point to them.</li>
+          <li>Check that missing pages return 404 or 410 and do not send visitors to the home page.</li>
+          <li>Review sitemap index files for nesting and confirm lastmod dates change only with real updates.</li>
+        </ul>
+        <p>You can run a quick page-level review with our <A href="/seo-tools/technical-seo-checker">technical SEO checker</A>, and the <A href="/learn-seo/technical-seo">technical SEO guide</A> explains crawling and indexing in more depth.</p>
+        <p>Our takeaway: a 404 count is not a health score. Fix the URLs that matter to visitors, and let pages that are truly gone say so.</p>
+      </section>
+    </>,
+  },
+
   'google-preannounces-december-2026-core-update': {
     readTime: '4 min read',
     takeaways: [
@@ -266,7 +513,8 @@ const stories: Record<string, Story> = {
       <section id="what-happened">
         <h2>What happened</h2>
         <p>Google added an entry to its Search Console data anomalies page: a logging error decreased impressions in the Generative AI performance report in Search for 9 to 11 November 2026. Google says the issue affects data logging only, and the report shows an annotation on the affected dates.</p>
-        <p>The Generative AI performance report, launched in June 2026 and available to all sites since the end of August, shows impressions from AI Overviews and AI Mode. It does not report clicks.</p>
+        <p>The Generative AI performance report, launched in June 2026 and available to all sites since the end of August, shows impressions from AI Overviews and AI Mode. At the time of this bug it did not report clicks.</p>
+        <p><b>Update, 1 December 2026:</b> Google has since added <A href="/seo-news/search-console-ai-overviews-clicks-data">clicks and click-through rate to the report</A>.</p>
       </section>
       <section id="what-to-do">
         <h2>What to do with your data</h2>
@@ -422,13 +670,13 @@ export function newsPost(m: NewsMeta): Post {
   return {
     slug: m.slug,
     title: m.title,
-    metaTitle: m.title,
+    metaTitle: m.metaTitle ?? m.title,
     description: m.description,
     dek: m.dek,
     eyebrow: m.topic,
     category: m.topic,
-    published: newsPublished,
-    modified: newsPublished,
+    published: publishedOn(m),
+    modified: m.modified ?? publishedOn(m),
     readTime: s.readTime,
     image: { src: `/images/news/${m.slug}.png`, alt: `${m.title} (SEO News, ${m.topic})`, width: 1600, height: 900 },
     takeaways: s.takeaways,
