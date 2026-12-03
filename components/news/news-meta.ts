@@ -27,10 +27,10 @@ export const publishedOn = (m: NewsMeta) => m.published ?? newsPublished;
 export const newsMeta: NewsMeta[] = [
   {
     slug: 'how-to-be-heard-ai-search-conversation',
-    title: 'AI Visibility Check: See Whether AI Recommends Your Business, and Fix It If It Doesn’t',
-    metaTitle: 'AI Visibility Check: Does AI Recommend You?',
-    description: 'Run a free AI visibility check, see which competitors AI names instead of you, and follow six fixes to earn more mentions and citations.',
-    dek: 'A free check you can run this afternoon, one worked example and six fixes, based on Google’s latest advice.',
+    title: 'How to Get Your Voice Heard in AI Search',
+    metaTitle: 'How to Get Your Voice Heard in AI Search',
+    description: 'Google explains how to join the AI search conversation: original content, images and video, social platforms, discussions and Favorites.',
+    dek: 'Google’s latest advice on showing up in AI Overviews and AI Mode, explained in plain words.',
     topic: 'AI Search',
     date: '2026-12-01',
     published: '2026-12-03',
