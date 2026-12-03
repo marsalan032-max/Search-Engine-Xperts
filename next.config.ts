@@ -21,7 +21,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // Keep one canonical URL for each page.
-    return servicePages.map(slug => ({ source: `/${slug}.html`, destination: `/${slug}`, permanent: true }));
+    return [
+      ...servicePages.map(slug => ({ source: `/${slug}.html`, destination: `/${slug}`, permanent: true })),
+      // Moved from SEO News to the blog.
+      { source: '/seo-news/how-to-be-heard-ai-search-conversation', destination: '/blog/how-to-be-heard-ai-search-conversation', permanent: true },
+    ];
   },
 };
 
