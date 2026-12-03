@@ -18,7 +18,7 @@ const Shot = ({ name, alt, caption, height = 1000 }: { name: string; alt: string
 
 const stories: Record<string, Story> = {
   'how-to-be-heard-ai-search-conversation': {
-    readTime: '9 min read',
+    readTime: '6 min read',
     intro: <>
       <p className="post-intro">Picture two people asking AI Mode for help with a boiler that keeps losing pressure. One is pointed to your competitor’s guide. The other sees a different set of links. Neither sees you.</p>
       <p>Your rankings report will not show that moment. You could hold a good position for “boiler repair” and still be absent when someone describes the actual problem.</p>
