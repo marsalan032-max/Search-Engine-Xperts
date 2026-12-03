@@ -60,6 +60,7 @@ const stories: Record<string, Story> = {
       <section id="conversation">
         <h2>Search Is Now a Conversation</h2>
         <p>People talk to Google much as they would to another person, in full sentences and even paragraphs. The average AI Mode search is three times as long as a traditional one. Questions are more frequent, more detailed and more specific.</p>
+        <Shot name="search-conversation" height={900} alt="A short keyword search compared with a long conversational question, with two figures from Google" caption="Searches are getting longer and arrive in more formats." />
         <p>AI responses also reflect what is being said across the web about products, services and topics: in web pages, blogs, forums, videos and social posts. Ordinary results show this material too. AI responses add links together with the context, gathered into one overview.</p>
         <p>Call the work AEO, GEO, AI SEO or simply SEO. No single name has been agreed.</p>
         <p>Your goal might be traffic. It might also be visibility, with your brand, services or information appearing within the answer. Many sites value both.</p>
@@ -73,6 +74,7 @@ const stories: Record<string, Story> = {
         <p><strong>For example:</strong> instead of another list of ten things to consider when buying running shoes, a shop could publish its own tests of how shoes perform on concrete, dirt or sticky clay. A restaurant could film what it is like to eat on its patio.</p>
         <Shot name="generic-vs-firsthand" alt="Generic page topics compared with first-hand versions for four businesses" caption="Illustrative examples of generic and first-hand content." />
         <p>The generative AI performance report now shows clicks and average CTR as well as impressions, so you can see which pages bring visitors from AI Overviews and AI Mode.</p>
+        <Shot name="search-console-metrics" height={900} alt="Metrics in the Search Console Insights report and generative AI performance report" caption="Two reports, two views of your AI visibility." />
       </section>
 
       <section id="multimodal">
@@ -89,6 +91,7 @@ const stories: Record<string, Story> = {
         <p>Social and video platforms are where people swap experiences and observations. Searchers want those views, and Google includes them in Search, AI responses among them.</p>
         <p>Posting and replying on social media, or sharing short and long videos, lets you join the conversation away from your website.</p>
         <p>Since July, Search Console has let you link social and video accounts as platform properties. It supports TikTok, Instagram, X and YouTube, and now reports how that content appears in generative AI features.</p>
+        <Shot name="platforms" height={900} alt="YouTube, TikTok, Instagram and X connected to Search Console as platform properties" caption="Connect your accounts to see how they perform." />
         <p>A cross-property report is also rolling out gradually. It brings your reach on Search, Discover and Google News into one view, with a separate breakdown for AI features.</p>
       </section>
 
@@ -96,6 +99,7 @@ const stories: Record<string, Story> = {
         <h2>Join the Discussion</h2>
         <p>People talk in many other places: forums, blog comments and reviews. Where relevant and helpful, those discussions can inform AI responses.</p>
         <p>It is fine to take part in conversations about your products, services or field. Do it genuinely. Paying people to praise you without saying so is not authentic, and it helps less than it may seem. Google’s systems favour quality and work to block spam.</p>
+        <Shot name="discussions" height={900} alt="What to do and what to avoid when joining online discussions" caption="Helpful and honest wins over promotional." />
         <p>Follow the rules of any site you post on. If you host discussions yourself, guard them against <A href="https://developers.google.com/search/docs/monitor-debug/prevent-abuse">user-generated spam</A>.</p>
       </section>
 
@@ -104,6 +108,7 @@ const stories: Record<string, Story> = {
         <p>People like to return to sites and creators they trust. Google says use of Preferred Sources has grown more than seven times this year, and people are twice as likely to click through to those sites.</p>
         <p>Preferred Sources and Discover’s Follow are now one feature called <strong>Favorites</strong>. It tells Google that someone wants more of your content.</p>
         <p>You can add a <A href="https://developers.google.com/search/docs/appearance/favorites">Favorite button</A> to your site. For readers who choose you, your pages are more likely to appear as supporting links in AI Mode and AI Overviews, with a Favorite badge.</p>
+        <Shot name="favorites" height={900} alt="Three steps showing how a Favorite leads to a badge in AI answers, with two figures from Google" caption="Favorites is a personal signal from your readers." />
         <p>A <A href="https://support.google.com/websearch/answer/16904498">Search profile</A> gathers your website, social accounts, videos, posts and links in one place. People who favourite it may see more of that content across Search and Discover.</p>
         <p>Google has also announced a Connected Apps Platform, which lets people bring their favourite apps into the conversation.</p>
       </section>
