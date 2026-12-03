@@ -40,5 +40,7 @@
 .post-body .news-nudge p b{color:#fff}
 .news-nudge a{flex:none;padding:11px 18px;border-radius:999px;background:#fff;color:var(--navy);font-size:14px;font-weight:600}
 @media(max-width:640px){.news-stats,.news-versus{grid-template-columns:1fr}.news-nudge{flex-direction:column;align-items:flex-start}}
+.post-body p.news-formula{padding:22px;border-radius:14px;background:var(--tint);text-align:center;font-size:22px;color:var(--navy)}
+.post-body p.news-formula b{color:#345DF7}
 
 @media(max-width:1000px){.nx-updates ul{grid-template-columns:1fr}}

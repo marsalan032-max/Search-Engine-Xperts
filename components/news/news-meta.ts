@@ -28,9 +28,9 @@ export const newsMeta: NewsMeta[] = [
   {
     slug: 'how-to-be-heard-ai-search-conversation',
     title: 'Google’s AI Is Answering Your Customers. Is It Naming You?',
-    metaTitle: 'Get Cited in Google AI Search: 7 Practical Ways',
-    description: 'Seven practical ways to get cited in Google AI Overviews and AI Mode, with real-world style examples and a free Excel checklist.',
-    dek: 'Seven practical ways to get your business into AI Overviews and AI Mode, with a 60-second test and a free Excel checklist.',
+    metaTitle: 'Does AI Recommend Your Brand? Check and Fix It',
+    description: 'Check whether AI recommends your brand, then get cited more often with six practical fixes, clear examples and a free Excel tracker.',
+    dek: 'How to check whether AI recommends your brand, six ways to get into more answers, and a free Excel checklist and tracker.',
     topic: 'AI Search',
     date: '2026-12-01',
     published: '2026-12-03',
