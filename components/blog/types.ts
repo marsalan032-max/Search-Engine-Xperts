@@ -14,6 +14,7 @@ export type Post = {
   modified: string;      // YYYY-MM-DD — update when the article changes
   readTime: string;
   image: { src: string; alt: string; width: number; height: number; caption?: string };
+  intro?: React.ReactNode; // opening shown above Key Takeaways
   takeaways: string[];
   toc: { id: string; label: string }[];
   faqs: { question: string; answer: string }[];

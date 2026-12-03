@@ -5,45 +5,54 @@ import { newsMeta, publishedOn, type NewsMeta } from './news-meta';
 // the same article template as the blog (components/article/article-page.tsx). Facts and links are in each story's
 // Sources section; quotes are kept short and everything else is in our own words.
 
-type Story = Pick<Post, 'takeaways' | 'toc' | 'faqs' | 'cta'> & { readTime: string; sources: { label: string; href: string }[]; body: React.ReactNode };
+type Story = Pick<Post, 'takeaways' | 'toc' | 'faqs' | 'cta' | 'intro'> & { readTime: string; sources: { label: string; href: string }[]; body: React.ReactNode };
 
 const A = ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>;
 
 const checklist = '/downloads/ai-search-citation-checklist.xlsx';
 
-const Shot = ({ name, alt, caption }: { name: string; alt: string; caption: string }) => <figure className="post-shot">
-  <img src={`/images/news/ai-conversation/${name}.webp`} alt={alt} width={1600} height={1000} loading="lazy" decoding="async" />
+const Shot = ({ name, alt, caption, height = 1000 }: { name: string; alt: string; caption: string; height?: number }) => <figure className="post-shot">
+  <img src={`/images/news/ai-conversation/${name}.webp`} alt={alt} width={1600} height={height} loading="lazy" decoding="async" />
   <figcaption>{caption}</figcaption>
 </figure>;
 
 const stories: Record<string, Story> = {
   'how-to-be-heard-ai-search-conversation': {
-    readTime: '11 min read',
+    readTime: '9 min read',
+    intro: <>
+      <p className="post-intro">Picture two people asking AI Mode for help with a boiler that keeps losing pressure. One is pointed to your competitor’s guide. The other sees a different set of links. Neither sees you.</p>
+      <p>Your rankings report will not show that moment. You could hold a good position for “boiler repair” and still be absent when someone describes the actual problem.</p>
+      <p>This guide shows you how to check, and what to do about what you find.</p>
+    </>,
     takeaways: [
-      'Google says AI Overviews and AI Mode run on its core ranking and quality systems, so solid SEO is still the starting point.',
-      'A mention, a citation and a recommendation are different results. Track each one.',
-      'You can check your visibility for free with real customer questions, repeated runs and a spreadsheet.',
-      'A page has to be indexed and allowed to show a snippet, and your site has to be included in Search generative AI features in Search Console.',
-      'Content with first-hand detail, useful images and video gives people, and Google, a reason to choose you over a general summary.',
-      'Your website is only one voice. Social posts, videos, forums and reviews can inform AI responses too.',
+      'AI visibility means being named, linked or recommended in AI answers. These are three different results.',
+      'You can check it for free with 10 real customer questions, each asked three times, and a spreadsheet.',
+      'Your page must be indexed, allowed to show a snippet and included in Search generative AI features to appear as a supporting link.',
+      'First-hand detail, clear images and an honest presence on other platforms give you more ways into an answer.',
+      'Search Console now shows AI clicks and CTR. Query groups and impression share are rolling out gradually.',
+      'No tactic guarantees a mention, so measure before and after every change.',
     ],
     toc: [
-      { id: 'what-it-means', label: 'What being in an answer means' },
-      { id: 'measure', label: 'Does AI recommend you?' },
-      { id: 'eligibility', label: 'How to get into more answers' },
-      { id: 'skip', label: 'What you can skip' },
-      { id: 'plan', label: 'Your next 30 days' },
-      { id: 'checklist', label: 'Free checklist and tracker' },
-      { id: 'conclusion', label: 'Conclusion' },
+      { id: 'what-is', label: 'What is AI visibility?' },
+      { id: 'why', label: 'Why does it matter now?' },
+      { id: 'check', label: 'How do you check it?' },
+      { id: 'read', label: 'How do you read results?' },
+      { id: 'fix', label: 'How do you improve it?' },
+      { id: 'reports', label: 'Which free reports help?' },
+      { id: 'plan', label: 'What should you do first?' },
       { id: 'faq', label: 'Frequently asked questions' },
     ],
     faqs: [
-      { question: 'Is AEO or GEO different from SEO?', answer: 'Google says there is no agreed term, and that its generative AI features are built on the same core ranking and quality systems as Search. For Google, treat AI visibility as part of SEO, with extra attention to first-hand content, media and your presence on other platforms.' },
-      { question: 'Can I pay to be cited in AI Overviews or AI Mode?', answer: 'This guide covers unpaid results. Nothing in Google’s guidance offers a paid route to being a supporting link, and meeting the requirements does not guarantee that you will appear.' },
-      { question: 'Do I need an llms.txt file?', answer: 'Not for Google Search. Google says it does not use llms.txt or other special AI files. You may keep one for other services, and Google says it will neither help nor harm you in Search.' },
-      { question: 'Why can’t I see AI query groups in Search Console?', answer: 'Google is rolling the query groups card out gradually, starting with a subset of properties. Impression share only shows as a range for query groups with more than 100 impressions.' },
-      { question: 'How long does it take to be cited?', answer: 'There is no published timeline. Pages first need to be crawled and indexed, and results vary by topic and competition. Judge progress over several weeks against a saved baseline.' },
-      { question: 'Does a small local business have a chance?', answer: 'Yes, especially on specific questions where local, first-hand detail matters. Keep your Google Business Profile accurate, show real work and answer the questions customers actually ask you.' },
+      { question: 'What is an AI visibility check?', answer: 'A repeatable test of whether AI answers name, link or recommend your business for questions your customers ask.' },
+      { question: 'Can I check for free?', answer: 'Yes. You need a list of questions, the AI tools your customers use and a spreadsheet. Our tracker is free to download.' },
+      { question: 'How often should I check?', answer: 'Monthly for the full list works for most small businesses. Keep the questions the same so the results compare fairly.' },
+      { question: 'Why do I get different answers each time?', answer: 'AI answers can change between runs, people, places and dates. That is why we ask each question three times.' },
+      { question: 'Is a good mention rate 20% or 80%?', answer: 'There is no standard benchmark. Compare yourself with your own baseline and with the competitors in the same answers.' },
+      { question: 'Does ranking first mean AI will cite me?', answer: 'No. Being indexed and eligible makes a page usable, but it does not guarantee a link.' },
+      { question: 'Is AEO or GEO different from SEO?', answer: 'Google says there is no agreed term, and its AI features rest on the same core ranking and quality systems as Search.' },
+      { question: 'Can I pay to be cited?', answer: 'This guide covers unpaid results. Google’s guidance offers no paid route to becoming a supporting link.' },
+      { question: 'Do I need an llms.txt file?', answer: 'Not for Google Search. Google says it does not use it.' },
+      { question: 'How long before I see changes?', answer: 'There is no published timeline. Pages need to be crawled again first, so judge progress over several weeks.' },
     ],
     sources: [
       { label: 'Google Search Central Blog: How to be heard within the AI search conversation (1 December 2026)', href: 'https://developers.google.com/search/blog/2026/12/the-ai-search-conversation' },
@@ -58,234 +67,124 @@ const stories: Record<string, Story> = {
     ],
     cta: {
       eyebrow: 'Free AI visibility review',
-      heading: 'Not sure why you are missing from AI answers?',
-      text: 'Send us your website. We will check eligibility, review your key pages and show you what to fix first. Free, no commitment.',
+      heading: 'See where AI leaves you out',
+      text: 'Send us your website. We will check the questions that matter, show who appears instead and tell you what to fix first.',
       label: 'Get my free audit',
       href: '/#contact',
     },
     body: <>
-      <section id="intro" style={{ paddingTop: 0 }}>
-        <p className="post-intro">Ask Google a long, detailed question today and you may get an answer before you see a single ordinary result.</p>
-        <p>So here is the question I would put to any business owner: <strong>when AI answers your customer, are you in it?</strong></p>
-        <p>On 1 December 2026, Google shared <A href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation">its advice on being heard in AI search</A>. Below, I turn it into plain steps: how to check where you stand, what to fix and how to track it for free.</p>
-        <ul className="news-stats">
-          <li><b>3x</b><span>longer: the average AI Mode search against a traditional one</span></li>
-          <li><b>1 in 5</b><span>AI Mode searches use voice, images or documents</span></li>
-          <li><b>2x</b><span>as likely to click through to a Preferred Source</span></li>
-        </ul>
-        <p className="news-stats-note">Figures reported by Google.</p>
-      </section>
-      <section id="what-it-means">
-        <h2>What Does It Mean to Be “in” an AI Answer?</h2>
-        <p>It can mean three different things. They are easy to mix up.</p>
+      <section id="what-is">
+        <h2>What Is AI Visibility?</h2>
+        <p><strong>AI visibility is how often your business shows up in AI answers, and how it is described when it does.</strong></p>
+        <p>“Showing up” can mean three things:</p>
         <ul className="post-list">
-          <li><b>Mention:</b> your brand is named.</li>
-          <li><b>Citation:</b> one of your pages is linked as a source.</li>
-          <li><b>Recommendation:</b> you are suggested as a good choice.</li>
+          <li><b>Mention:</b> your name appears.</li>
+          <li><b>Citation:</b> your page is linked as a source.</li>
+          <li><b>Recommendation:</b> you are suggested as a choice.</li>
         </ul>
-        <p>Your guide can be cited while a competitor gets recommended. That is why a single “yes, we appeared” tells you very little.</p>
-        <Shot name="mention-citation" alt="The difference between a mention, a citation and a recommendation in an AI answer, using a made-up bakery" caption="Mention, citation and recommendation are three separate wins. The bakery is made up." />
-        <p><strong>Is this still SEO?</strong> Yes. You will hear AEO, GEO and AI SEO. Google says its AI features rest on its core ranking and quality systems, so the basics still count. Our <A href="/learn-seo/ai-seo">AI SEO guide</A> covers them.</p>
+        <p>You can be cited for a how-to answer while someone else gets recommended for the job.</p>
+        <Shot name="mention-citation" alt="The difference between a mention, a citation and a recommendation, using a made-up bakery" caption="Three different wins. The bakery is made up." />
       </section>
 
-      <section id="measure">
-        <h2>How Do You Know if AI Recommends Your Brand?</h2>
-        <p>You do not need a paid tool to start. A spreadsheet and an hour will do.</p>
-        <Shot name="visibility-check" alt="Five-step free AI visibility check with the mention rate formula" caption="A free check you can repeat every month." />
-        <h3>Step 1: Write down real customer questions</h3>
-        <p>Pick 10 to 15 from sales calls, emails and reviews. For a heating company:</p>
-        <ul className="post-list">
-          <li>“Why does my boiler keep losing pressure?”</li>
-          <li>“Who services boilers near me at weekends?”</li>
-          <li>“Is it worth repairing a 12-year-old boiler?”</li>
-        </ul>
-        <p>Leave your brand name out. You want to see whether it comes up on its own.</p>
-        <h3>Step 2: Ask the same way every time</h3>
-        <p>Use a fresh chat, switch personalisation off where you can, and note the date, tool and location. Ask each question three times, because answers change.</p>
-        <h3>Step 3: Work out your mention rate</h3>
-        <p>Ten questions asked three times gives 30 answers. If you are named in six of them:</p>
-        <p className="news-formula">6 ÷ 30 × 100 = <b>20% mention rate</b></p>
-        <p>This describes your test only. It is not your share of everything customers ask. Keep the questions the same so next month compares fairly.</p>
-        <h3>Step 4: See who appears instead</h3>
-        <p>Note the competitors named and the pages cited. A directory, a comparison or a forum thread that keeps showing up is a lead worth following.</p>
-        <h3>Step 5: Check the reports you already have</h3>
+      <section id="why">
+        <h2>Why Does It Matter Now?</h2>
+        <p><strong>Because people have started asking search whole questions.</strong></p>
+        <p>Google says the average AI Mode search is three times as long as a traditional one, and one in five use voice, images or documents.</p>
+        <p>On 1 December 2026, it published <A href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation">advice on being heard in these conversations</A>. The short version: SEO basics still count, but your website is no longer your only voice.</p>
+      </section>
+
+      <section id="check">
+        <h2>How Do You Check Whether AI Recommends You?</h2>
+        <p><strong>Ask the questions your customers ask, repeat them, and count.</strong></p>
+        <p>We will follow one example all the way through: a made-up local heating company.</p>
+        <ol className="post-steps">
+          <li><span>1</span>Write 10 real questions from calls and emails. Leave your brand name out.</li>
+          <li><span>2</span>Open a fresh chat. Switch personalisation off where you can.</li>
+          <li><span>3</span>Ask each question three times. Note the date, tool and location.</li>
+          <li><span>4</span>Record mentions, links, competitors and any wrong details.</li>
+        </ol>
+        <Shot name="tracker" height={960} alt="Prompt tracker spreadsheet with example data showing a 20 percent mention rate and 10 percent citation rate" caption="Our free Prompt Tracker tab, filled with example data for the made-up company." />
+        <div className="post-callout">
+          <p className="t">Use the same tracker</p>
+          <p><a href={checklist} download>Download the free AI visibility tracker and checklist (Excel)</a>. No sign-up needed.</p>
+        </div>
+      </section>
+
+      <section id="read">
+        <h2>How Do You Read the Results?</h2>
+        <p><strong>Look at the gap between you and whoever appears most.</strong></p>
+        <p>The heating company collected 30 answers:</p>
         <div className="post-table"><table>
-          <thead><tr><th>Where</th><th>What it tells you</th></tr></thead>
+          <thead><tr><th>Measure</th><th>Result</th><th>What it suggests</th></tr></thead>
           <tbody>
-            <tr><th>Search Console: Generative AI performance</th><td>Impressions, clicks and CTR from AI Overviews and AI Mode</td></tr>
-            <tr><th>Search Console: Insights</th><td>Query groups and impression share, rolling out gradually</td></tr>
-            <tr><th>Bing Webmaster Tools: AI Performance</th><td>How often your pages are cited in Copilot and Bing’s AI summaries</td></tr>
-            <tr><th>Google Analytics 4: Traffic acquisition</th><td>Visits and enquiries from sources such as chatgpt.com</td></tr>
+            <tr><th>Mention rate</th><td>6 of 30 (20%)</td><td>Mostly missing</td></tr>
+            <tr><th>Citation rate</th><td>3 of 30 (10%)</td><td>Few pages used as sources</td></tr>
+            <tr><th>Competitor A</th><td>18 of 30 (60%)</td><td>Study its cited pages first</td></tr>
           </tbody>
         </table></div>
-        <p>Impression share appears as a range, such as 0–20%, for query groups with more than 100 impressions. And if you compare November data, note Google’s <A href="/seo-news/search-console-generative-ai-report-bug">impression error for 9 to 11 November</A>. Our story on <A href="/seo-news/search-console-ai-overviews-clicks-data">the new AI click data</A> explains more.</p>
+        <p>It is never named for “Which boiler suits a small flat?” or “What does a boiler error code mean?” It has no page on either. Those two pages go to the top of the list.</p>
+        <p>These numbers describe one test. They are not your share of every search customers make.</p>
+      </section>
+
+      <section id="fix">
+        <h2>How Do You Improve Your AI Visibility?</h2>
+        <p><strong>Fix access first, then give AI and readers something worth linking to.</strong></p>
+
+        <h3>1. Let Google use your pages</h3>
+        <p>A page needs to be indexed and allowed to show a snippet. Your site also needs to be included under Settings, Search generative AI in Search Console, which is the default.</p>
+        <p>Watch for <code>nosnippet</code> tags and firewalls that block crawlers. For ChatGPT search, allow <code>OAI-SearchBot</code>. For Perplexity, allow <code>PerplexityBot</code>.</p>
+        <p>Our free <A href="/seo-tools/technical-seo-checker">Technical SEO Checker</A> looks at indexing rules and AI crawler access.</p>
+
+        <h3>2. Publish what nobody can copy</h3>
+        <p>Google asks for content with real expertise or experience. Answer first, then prove it.</p>
+        <div className="news-versus">
+          <div><p className="tag">Before</p><p>“We offer high-quality boiler repairs for all your needs.”</p></div>
+          <div className="good"><p className="tag">After</p><p>“If your boiler pressure keeps dropping, common causes are a leak, a recently bled radiator or a faulty valve. Check the gauge when cold. If it falls again after topping up, book an engineer.”</p></div>
+        </div>
+        <Shot name="generic-vs-firsthand" alt="Generic page topics compared with first-hand versions for four businesses" caption="Illustrative examples." />
+        <p>Then run the page through our <A href="/seo-tools/on-page-seo-checker">On-Page SEO Checker</A> to catch weak titles, headings and missing alt text.</p>
+
+        <h3>3. Show the problem, not only describe it</h3>
+        <p>A customer can photograph a leaking valve and ask what it is. A page with your own clear photo, steps and a short video has more to match.</p>
+        <Shot name="photo-search" alt="A photo search leading to a page with photos, steps and video" caption="Google’s own example uses a broken bicycle part." />
+
+        <h3>4. Be present where people talk</h3>
+        <p>Social posts, videos, forums and reviews can inform AI responses. Pick one or two places your buyers use. A 40-second clip on resetting boiler pressure is enough to start.</p>
+        <p>You can link YouTube, Instagram, TikTok and X to Search Console to see how that content performs.</p>
+
+        <h3>5. Earn mentions honestly</h3>
+        <p>Say who you work for. Answer fully before linking. Never pay for undisclosed praise.</p>
+        <p>Ask real customers for honest reviews, and reply to complaints with facts and a fix.</p>
+
+        <h3>6. Give readers a reason to return</h3>
+        <p>With <A href="/seo-news/google-favorites-preferred-sources-follow">Google Favorites</A>, people can ask to see more of your site. For them, your pages are more likely to appear as supporting links. Google’s <A href="https://developers.google.com/search/docs/appearance/favorites">Favorites guide</A> has the button code and eligibility rules.</p>
       </section>
 
       <aside className="news-nudge">
-        <p><b>Want us to run this check for you?</b> We will show you where you appear and what is holding you back.</p>
+        <p><b>Rather not do this by hand?</b> We can run the check and hand you the fix list.</p>
         <a href="/#contact">Get a free review →</a>
       </aside>
 
-      <section id="eligibility">
-        <h2>How Do You Get Into More AI Answers?</h2>
-        <p>I would work through these six jobs in order. The first one is dull, and it is the one that can block everything else.</p>
-        <h3>1. Can Google actually use your page?</h3>
-        <p>Great content cannot be cited if Google is not allowed to use it. Check these four things before you rewrite a single page.</p>
+      <section id="reports">
+        <h2>Which Free Reports Help?</h2>
+        <p><strong>Use them next to your manual check. They measure different things.</strong></p>
         <div className="post-table"><table>
-          <thead><tr><th>Check</th><th>Where to look</th><th>What good looks like</th></tr></thead>
+          <thead><tr><th>Report</th><th>Shows</th></tr></thead>
           <tbody>
-            <tr><th>Indexed</th><td>Search Console, URL Inspection</td><td>“URL is on Google”</td></tr>
-            <tr><th>Snippet allowed</th><td>Robots meta tag and HTTP headers</td><td>No <code>nosnippet</code> or <code>max-snippet:0</code></td></tr>
-            <tr><th>AI features included</th><td>Search Console, Settings, Search generative AI</td><td>Your site is set to be included (the default)</td></tr>
-            <tr><th>Crawlable</th><td><code>robots.txt</code>, firewall and CDN rules</td><td>Googlebot can fetch the page and its key files</td></tr>
+            <tr><th>Search Console: Generative AI performance</th><td>Impressions, clicks and CTR from AI Overviews and AI Mode</td></tr>
+            <tr><th>Search Console: Insights</th><td>Query groups and impression share, rolling out gradually</td></tr>
+            <tr><th>Bing Webmaster Tools: AI Performance</th><td>Citations in Copilot and Bing’s AI summaries</td></tr>
+            <tr><th>Google Analytics 4: Traffic acquisition</th><td>Visits and enquiries from sources such as chatgpt.com</td></tr>
           </tbody>
         </table></div>
-        <p><strong>Example:</strong> a clinic adds <code>nosnippet</code> to its service pages to stop text being copied. Those pages can no longer be supporting links in AI Overviews or AI Mode. Removing the tag makes them eligible again once Google recrawls them.</p>
-        <p><strong>What about ChatGPT and Perplexity?</strong></p>
-        <p>They use their own crawlers. OpenAI says sites that block <code>OAI-SearchBot</code> will not be shown in ChatGPT search answers, although they can still appear as navigational links. That bot is separate from <code>GPTBot</code>, which relates to model training. Perplexity recommends allowing <code>PerplexityBot</code> if you want to appear in its results.</p>
-        <p>A security tool can block these bots even when <code>robots.txt</code> allows them, so ask your developer to check both.</p>
-      </section>
-
-      <section id="content">
-        <h3>2. Do you offer something nobody can copy?</h3>
-        <p>Google asks for non-commodity content: material that shows real expertise, first-hand experience or both. A simple test helps. If a competitor could publish your page by changing the logo, it needs more of you.</p>
-        <Shot name="generic-vs-firsthand" alt="Comparison of generic page topics with first-hand versions for a shoe shop, a restaurant, a heating company and a software firm" caption="Illustrative examples: the same subject, with and without first-hand detail." />
-        <div className="post-table"><table>
-          <thead><tr><th>Business</th><th>Easy to ignore</th><th>Worth citing</th></tr></thead>
-          <tbody>
-            <tr><th>Shoe shop</th><td>10 things to consider when buying running shoes</td><td>How five trail shoes gripped on concrete, dirt and sticky clay, with photos</td></tr>
-            <tr><th>Restaurant</th><td>Why outdoor dining is great</td><td>A short video of your patio at lunch and after dark, with seating and heating details</td></tr>
-            <tr><th>Heating engineer</th><td>What is a boiler?</td><td>Why pressure drops, what a homeowner can safely check, and when to call someone</td></tr>
-            <tr><th>Software firm</th><td>Benefits of invoicing software</td><td>A step-by-step import from a spreadsheet, including the errors people hit</td></tr>
-          </tbody>
-        </table></div>
-        <p><strong>Here is how I would build the page:</strong></p>
-        <ol className="post-steps">
-          <li><span>1</span>Pick one real question from sales calls, emails or reviews.</li>
-          <li><span>2</span>Answer it plainly in the first two or three sentences.</li>
-          <li><span>3</span>Add proof: your photos, measurements, prices, process or a customer case you have permission to share.</li>
-          <li><span>4</span>Cover the next questions: cost, time, risks, alternatives and who it is not for.</li>
-          <li><span>5</span>Show who wrote it, why they know, and when it was last checked.</li>
-          <li><span>6</span>End with one clear next step, such as booking, calling or comparing.</li>
-        </ol>
-        <div className="news-versus">
-          <div><p className="tag">Before</p><p>“We offer high-quality boiler repairs for all your needs.”</p></div>
-          <div className="good"><p className="tag">After</p><p>“If your boiler pressure keeps dropping, the usual causes are a leak, a recently bled radiator or a faulty valve. Check the gauge when the system is cold. If it falls again after topping up, book an engineer.”</p></div>
-        </div>
-        <p>The second version answers something. It also earns the booking. For page layout, headings and on-page details, see <A href="/blog/how-to-optimize-blog-page-for-ai-and-seo">how to optimise a blog page for AI and SEO</A>.</p>
-      </section>
-
-      <section id="multimodal">
-        <h3>3. Can people find you with a photo?</h3>
-        <p>Not every search is typed. Google says one in five AI Mode searches worldwide use voice, images or documents.</p>
-        <p>Picture a cyclist with a broken part. They point Google Lens at it and ask, “What is this and how do I fix it?” A page with clear photos of the part, written repair steps and a short video has more to match than a page with text alone.</p>
-        <Shot name="photo-search" alt="Flow from a photo of a broken bicycle part and a question, to a page with photos, steps and video that can answer it" caption="A photo search needs a page that shows the thing as well as describing it." />
-        <ul className="post-list">
-          <li>Use your own sharp photos, from the angles a customer would see.</li>
-          <li>Name files in plain words: <code>cracked-derailleur-hanger.jpg</code>, not <code>IMG_4821.jpg</code>.</li>
-          <li>Write alt text that describes what is in the picture.</li>
-          <li>Put each image next to the text that explains it.</li>
-          <li>Keep product feeds and your Google Business Profile complete and current.</li>
-        </ul>
-        <p>Search Console’s multimodal reporting can show which pages are already benefiting.</p>
-      </section>
-
-      <section id="platforms">
-        <h3>4. Are you visible beyond your website?</h3>
-        <p>People want to hear from people. Google brings social and video content into Search, including AI responses, so your own posts can speak for you.</p>
-        <p>You do not need to be everywhere. Pick the one or two places your buyers use and share what you know there.</p>
-        <ul className="post-list">
-          <li><b>A dentist:</b> a 40-second clip showing what happens at a first check-up.</li>
-          <li><b>An online store:</b> a side-by-side video of two products customers often compare.</li>
-          <li><b>A consultant:</b> a short post on one mistake seen in client work, without naming the client.</li>
-        </ul>
-        <p>You can now link TikTok, Instagram, X and YouTube accounts to Search Console as <A href="https://developers.google.com/search/docs/monitor-debug/analyze-social-video-content">platform properties</A>, and see how that content appears in generative AI features. A combined view across your web and platform properties is also rolling out gradually.</p>
-      </section>
-
-      <section id="discussions">
-        <h3>5. Do you join the discussion openly?</h3>
-        <p>Forums, blog comments and reviews can inform AI responses when they are relevant and helpful. Google says it is fine to take part in discussions about your products and field. How you do it matters.</p>
-        <div className="post-table"><table>
-          <thead><tr><th>Do</th><th>Do not</th></tr></thead>
-          <tbody>
-            <tr><td>Say who you work for</td><td>Pose as a happy customer</td></tr>
-            <tr><td>Answer the question fully, then link if it helps</td><td>Drop the same link in every thread</td></tr>
-            <tr><td>Reply to criticism with facts and a fix</td><td>Pay people for undisclosed praise</td></tr>
-            <tr><td>Follow each community’s rules</td><td>Post at scale with throwaway accounts</td></tr>
-          </tbody>
-        </table></div>
-        <p><strong>A reply that works:</strong> “I work at a bike shop, so factor that in. That noise is often a bent hanger. Look from behind: the two small wheels should line up under the gear. If they lean, do not force the shifting.”</p>
-        <p>If your own site hosts comments or a forum, moderate it. Google has <A href="https://developers.google.com/search/docs/monitor-debug/prevent-abuse">guidance on preventing user-generated spam</A>.</p>
-      </section>
-
-      <section id="loyalty">
-        <h3>6. Can readers choose to see you again?</h3>
-        <p>Being mentioned once is useful. Being chosen again is better. <A href="/seo-news/google-favorites-preferred-sources-follow">Google Favorites</A> lets readers say they want more from you. For those readers, your pages are more likely to appear as supporting links in AI Overviews and AI Mode, marked with a badge. It is not a boost for everyone else.</p>
-        <p>Google says use of Preferred Sources, now part of Favorites, grew more than seven times this year, and people are twice as likely to click through to those sites. Your results may differ.</p>
-        <p>Adding the button takes two lines. Put the script in your page head and the container where the button should appear:</p>
-        <pre><code>{`<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
-<div google-add-preferred-source-btn></div>`}</code></pre>
-        <p>Only domain and subdomain sites that appear in Google’s tool are eligible, not subfolders. Check the <A href="https://developers.google.com/search/docs/appearance/favorites">Favorites guide</A> first.</p>
-        <p>Eligible creators and brands can also claim a <A href="https://support.google.com/websearch/answer/16904498">Search profile</A>, which gathers websites, posts and videos in one place. It needs at least 10,000 followers or subscribers on YouTube, Instagram, X or TikTok. If you run an app, Google has also announced a Connected Apps Platform for bringing apps into the conversation.</p>
-      </section>
-
-      <section id="skip">
-        <h2>What Can You Skip?</h2>
-        <p>Save your time and budget. Google’s <A href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">AI optimization guide</A> says you do not need to:</p>
-        <ul className="post-list">
-          <li>create llms.txt or other special AI files for Google Search;</li>
-          <li>chop content into tiny chunks;</li>
-          <li>rewrite pages in a special style for AI;</li>
-          <li>build a page for every wording of a question;</li>
-          <li>chase inauthentic mentions;</li>
-          <li>add special structured data to unlock AI features.</li>
-        </ul>
-        <p>Structured data still helps with rich results, so keep what is accurate. Mass-producing near-identical pages can break Google’s spam policies.</p>
+        <p>Comparing November? Allow for Google’s <A href="/seo-news/search-console-generative-ai-report-bug">impression error on 9 to 11 November</A>.</p>
       </section>
 
       <section id="plan">
-        <h2>What Should You Do in the Next 30 Days?</h2>
-        <Shot name="thirty-day-plan" alt="Four-week plan: fix access and save a baseline, improve five pages, show up on other platforms, then add loyalty features and review" caption="A suggested order of work. It is our recommendation, not a Google requirement." />
-        <div className="post-table"><table>
-          <thead><tr><th>When</th><th>Do this</th><th>Finish with</th></tr></thead>
-          <tbody>
-            <tr><th>Days 1–7</th><td>Run the four eligibility checks and export current AI data</td><td>A fix list and a baseline</td></tr>
-            <tr><th>Days 8–14</th><td>Upgrade five pages tied to revenue</td><td>Direct answers, proof, images and next steps</td></tr>
-            <tr><th>Days 15–21</th><td>Link platform accounts, publish and answer questions</td><td>A first presence beyond your site</td></tr>
-            <tr><th>Days 22–30</th><td>Add the Favorite button if eligible and compare results</td><td>Next month’s priorities</td></tr>
-          </tbody>
-        </table></div>
-        <p>Measure more than impressions. Track calls, forms, orders and bookings from the pages you improve. Visibility is nice. Customers pay the bills.</p>
-      </section>
-
-      <section id="checklist">
-        <h2>Free Checklist and Prompt Tracker</h2>
-        <p>The workbook turns this guide into work you can assign. It includes:</p>
-        <ul className="post-list">
-          <li>30 tasks with priority, owner, status and where each rule comes from;</li>
-          <li>a dashboard that tracks progress by area;</li>
-          <li>a query gap tracker for your Search Console data;</li>
-          <li>a prompt tracker that works out your mention and citation rates;</li>
-          <li>a page scorecard and the 30-day plan.</li>
-        </ul>
-        <div className="post-callout">
-          <p className="t">AI Search Citation Checklist (.xlsx)</p>
-          <p><a href={checklist} download>Download the free checklist</a>. It cannot guarantee citations, but it will show you what is missing.</p>
-        </div>
-        <p>Short on time? Our <A href="/ai-seo-services">AI SEO services</A> cover the audit, the fixes and the reporting, or you can <A href="/#contact">ask for a free review</A>.</p>
-      </section>
-
-      <section id="conclusion">
-        <h2>Conclusion</h2>
-        <p>Do not try to do all of it this week.</p>
-        <p>I would start with two things: confirm Google can use your key pages, then ask your ten customer questions and write down what you see. That gives you a baseline and a short list of gaps.</p>
-        <p>Fix one gap at a time. No step here guarantees a mention, but each one gives people a better reason to choose you.</p>
-        <p><strong>More resources:</strong></p>
-        <ul className="post-list">
-          <li><A href="/blog/how-to-optimize-blog-page-for-ai-and-seo">How to optimise a blog page for AI and SEO</A></li>
-          <li><A href="/seo-news/google-favorites-preferred-sources-follow">What Google Favorites changes for publishers</A></li>
-          <li><A href="/ai-seo-services">Our AI SEO services</A></li>
-        </ul>
+        <h2>What Should You Do First?</h2>
+        <p><strong>Get a baseline this week. Change things after.</strong></p>
+        <Shot name="thirty-day-plan" alt="Four-week plan: fix access, improve pages, go beyond your site, keep readers" caption="Our suggested order of work." />
+        <p>Track calls, forms and bookings as well as mentions. Visibility is useful. Customers pay the bills.</p>
       </section>
     </>,
   },
@@ -963,6 +862,7 @@ export function newsPost(m: NewsMeta): Post {
     toc: [...s.toc.filter(t => t.id !== 'faq'), { id: 'sources', label: 'Sources' }, { id: 'faq', label: 'Frequently asked questions' }],
     faqs: s.faqs,
     cta: s.cta ?? cta,
+    intro: s.intro,
     next: [
       ...others.map(o => ({ kicker: o.topic, title: o.title, text: o.dek, href: `/seo-news/${o.slug}`, label: 'Read the story' })),
       { kicker: 'SEO News', title: 'All the latest SEO news', text: 'Google updates, AI search, Search Console and local SEO news in one place.', href: '/seo-news', label: 'See all news' },
