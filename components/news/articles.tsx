@@ -42,6 +42,18 @@ const stories: Record<string, Story> = {
     ],
     sources: [
       { label: 'Google Search Central Blog: How to be heard within the AI search conversation (1 December 2026)', href: 'https://developers.google.com/search/blog/2026/12/the-ai-search-conversation' },
+      { label: 'Google Search Central Blog: Deeper insights into Search generative AI and property group performance', href: 'https://developers.google.com/search/blog/2026/12/search-generative-ai-insights' },
+      { label: 'Google: New Search updates for audience and AI insights', href: 'https://blog.google/products-and-platforms/products/search/discovery-updates-insights/' },
+      { label: 'Google Search Central: Optimizing your website for generative AI features', href: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide' },
+      { label: 'Google Search Central: Attribution and factuality in Search generative AI features', href: 'https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality' },
+      { label: 'Google Search Central: Creating helpful, reliable, people-first content', href: 'https://developers.google.com/search/docs/fundamentals/creating-helpful-content' },
+      { label: 'Search Console Help: Generative AI performance report (Search)', href: 'https://support.google.com/webmasters/answer/16984139' },
+      { label: 'Search Console Help: Search generative AI control', href: 'https://support.google.com/webmasters/answer/16908024' },
+      { label: 'Google Search Central: Analyze social and video content in Search Console', href: 'https://developers.google.com/search/docs/monitor-debug/analyze-social-video-content' },
+      { label: 'Google Search Central: Prevent user-generated spam', href: 'https://developers.google.com/search/docs/monitor-debug/prevent-abuse' },
+      { label: 'Google Search Central: Favorites guide for publishers', href: 'https://developers.google.com/search/docs/appearance/favorites' },
+      { label: 'Google Search Help: Search profiles', href: 'https://support.google.com/websearch/answer/16904498' },
+      { label: 'PPC Land: Google lists five ways to be heard in AI search', href: 'https://ppc.land/google-lists-five-ways-to-be-heard-in-ai-search-from-tiktok-to-forums/' },
     ],
     cta: {
       eyebrow: 'Free AI visibility review',
