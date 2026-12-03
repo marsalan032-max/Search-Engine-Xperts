@@ -148,6 +148,8 @@ export function ArticlePage({ post, section }: { post: Post; section: ArticleSec
             {post.image.caption && <figcaption>{post.image.caption}</figcaption>}
           </figure>
 
+          {post.intro && <div className="post-body" style={{ marginTop: 34 }}>{post.intro}</div>}
+
           <aside aria-labelledby="takeaways-title" className="takeaways">
             <h2 id="takeaways-title">Key Takeaways</h2>
             <ul>{post.takeaways.map(t => <li key={t}>{t}</li>)}</ul>
