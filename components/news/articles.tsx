@@ -27,15 +27,15 @@ const stories: Record<string, Story> = {
       'Search Console now shows AI clicks and CTR, with query groups and impression share rolling out gradually.',
     ],
     toc: [
-      { id: 'what-it-means', label: 'What the AI search conversation is' },
-      { id: 'eligibility', label: '1. Make sure you can be shown' },
-      { id: 'measure', label: '2. Find where you already appear' },
-      { id: 'content', label: '3. Say what only you can say' },
-      { id: 'multimodal', label: '4. Be found by photo and voice' },
-      { id: 'platforms', label: '5. Show up beyond your website' },
-      { id: 'discussions', label: '6. Join discussions honestly' },
-      { id: 'loyalty', label: '7. Give people a way back' },
-      { id: 'skip', label: 'What you can skip' },
+      { id: 'what-it-means', label: 'Search is now a conversation' },
+      { id: 'eligibility', label: '1. Unlock the door' },
+      { id: 'measure', label: '2. Find your gaps' },
+      { id: 'content', label: '3. Publish what nobody can copy' },
+      { id: 'multimodal', label: '4. Searches nobody types' },
+      { id: 'platforms', label: '5. Be seen where people talk' },
+      { id: 'discussions', label: '6. Earn your mention' },
+      { id: 'loyalty', label: '7. Become a favourite' },
+      { id: 'skip', label: 'Stop wasting money' },
       { id: 'plan', label: 'Your 30-day plan' },
       { id: 'checklist', label: 'Free Excel checklist' },
       { id: 'faq', label: 'Frequently asked questions' },
@@ -67,11 +67,21 @@ const stories: Record<string, Story> = {
     },
     body: <>
       <section id="intro" style={{ paddingTop: 0 }}>
-        <p className="post-intro">Someone used to type “running shoes” and scan ten links. Today the same person might ask, “Which running shoes grip well on wet clay if I have wide feet?” and then keep asking.</p>
-        <p>On 1 December 2026, Google published <A href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation">advice on being heard in that conversation</A>. We have turned it into practical steps, with examples, checks you can run today and a free spreadsheet to track the work.</p>
+        <p className="post-intro"><strong>A customer asks Google a question you answer every day. The reply appears with links to other businesses. Yours is not one of them.</strong></p>
+        <p>That is the new gap to close. On 1 December 2026, Google shared <A href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation">its advice on being heard in AI search</A>. Here it is as a plan you can act on, with examples and a free spreadsheet.</p>
+        <ul className="news-stats">
+          <li><b>3x</b><span>longer: the average AI Mode search against a traditional one</span></li>
+          <li><b>1 in 5</b><span>AI Mode searches use voice, images or documents</span></li>
+          <li><b>2x</b><span>as likely to click through to a Preferred Source</span></li>
+        </ul>
+        <p className="news-stats-note">Figures reported by Google.</p>
+        <div className="post-callout">
+          <p className="t">Try this 60-second test</p>
+          <p>Open AI Mode and ask the question your best customer asks before buying. Are you linked? Who is? What do their pages show that yours do not? Answers vary between people and over time, so treat it as a quick look, not a measurement.</p>
+        </div>
       </section>
       <section id="what-it-means">
-        <h2>What the AI search conversation is</h2>
+        <h2>Search has turned into a conversation</h2>
         <p>It is two conversations at once. The first is between the searcher and Google: longer questions, follow-ups and finer detail. Google says the average AI Mode search is three times as long as a traditional one.</p>
         <p>The second is happening across the web. When AI Overviews or AI Mode answer a question, they can draw on web pages, blogs, forum threads, videos and social posts, and link to them.</p>
         <p>So your goal is wider than one ranking position. You want your pages, your experience and your name to be part of the answer, and to give the reader a reason to visit.</p>
@@ -84,7 +94,7 @@ const stories: Record<string, Story> = {
       </section>
 
       <section id="eligibility">
-        <h2>1. Make sure you can be shown at all</h2>
+        <h2>1. Unlock the door before you decorate</h2>
         <p>Great content cannot be cited if Google is not allowed to use it. Check these four things before you rewrite a single page.</p>
         <div className="post-table"><table>
           <thead><tr><th>Check</th><th>Where to look</th><th>What good looks like</th></tr></thead>
@@ -102,7 +112,7 @@ const stories: Record<string, Story> = {
       </section>
 
       <section id="measure">
-        <h2>2. Find where you already appear</h2>
+        <h2>2. Find the answers you are missing from</h2>
         <p>You may already be in more answers than you think. Look before you plan.</p>
         <ul className="post-list">
           <li><b>Generative AI performance report:</b> impressions, and now clicks and average CTR, so you can see which pages attract visits from AI Overviews and AI Mode.</li>
@@ -114,8 +124,13 @@ const stories: Record<string, Story> = {
         <p>Save a baseline now. If you compare November data, remember that Google logged <A href="/seo-news/search-console-generative-ai-report-bug">an impression error for 9 to 11 November</A>. Our story on <A href="/seo-news/search-console-ai-overviews-clicks-data">the new AI click data</A> explains the report in more detail.</p>
       </section>
 
+      <aside className="news-nudge">
+        <p><b>Want us to run these checks for you?</b> We will tell you what is holding your pages back.</p>
+        <a href="/#contact">Get a free review →</a>
+      </aside>
+
       <section id="content">
-        <h2>3. Say what only you can say</h2>
+        <h2>3. Publish what nobody can copy</h2>
         <p>Google asks for non-commodity content: material that shows real expertise, first-hand experience or both. A simple test helps. If a competitor could publish your page by changing the logo, it needs more of you.</p>
         <Shot name="generic-vs-firsthand" alt="Comparison of generic page topics with first-hand versions for a shoe shop, a restaurant, a heating company and a software firm" caption="Illustrative examples: the same subject, with and without first-hand detail." />
         <div className="post-table"><table>
@@ -136,13 +151,15 @@ const stories: Record<string, Story> = {
           <li><span>5</span>Show who wrote it, why they know, and when it was last checked.</li>
           <li><span>6</span>End with one clear next step, such as booking, calling or comparing.</li>
         </ol>
-        <p><strong>Before:</strong> “We offer high-quality boiler repairs for all your needs.”</p>
-        <p><strong>After:</strong> “If your boiler pressure keeps dropping, the usual causes are a leak, a recently bled radiator or a faulty valve. Check the gauge when the system is cold. If it falls again after topping up, book an engineer.”</p>
+        <div className="news-versus">
+          <div><p className="tag">Before</p><p>“We offer high-quality boiler repairs for all your needs.”</p></div>
+          <div className="good"><p className="tag">After</p><p>“If your boiler pressure keeps dropping, the usual causes are a leak, a recently bled radiator or a faulty valve. Check the gauge when the system is cold. If it falls again after topping up, book an engineer.”</p></div>
+        </div>
         <p>The second version answers something. It also earns the booking. For page layout, headings and on-page details, see <A href="/blog/how-to-optimize-blog-page-for-ai-and-seo">how to optimise a blog page for AI and SEO</A>.</p>
       </section>
 
       <section id="multimodal">
-        <h2>4. Be found by photo and voice</h2>
+        <h2>4. Win the searches nobody types</h2>
         <p>Not every search is typed. Google says one in five AI Mode searches worldwide use voice, images or documents.</p>
         <p>Picture a cyclist with a broken part. They point Google Lens at it and ask, “What is this and how do I fix it?” A page with clear photos of the part, written repair steps and a short video has more to match than a page with text alone.</p>
         <Shot name="photo-search" alt="Flow from a photo of a broken bicycle part and a question, to a page with photos, steps and video that can answer it" caption="A photo search needs a page that shows the thing as well as describing it." />
@@ -157,7 +174,7 @@ const stories: Record<string, Story> = {
       </section>
 
       <section id="platforms">
-        <h2>5. Show up beyond your website</h2>
+        <h2>5. Be seen where people actually talk</h2>
         <p>People want to hear from people. Google brings social and video content into Search, including AI responses, so your own posts can speak for you.</p>
         <p>You do not need to be everywhere. Pick the one or two places your buyers use and share what you know there.</p>
         <ul className="post-list">
@@ -169,7 +186,7 @@ const stories: Record<string, Story> = {
       </section>
 
       <section id="discussions">
-        <h2>6. Join discussions, honestly</h2>
+        <h2>6. Earn your mention, never fake it</h2>
         <p>Forums, blog comments and reviews can inform AI responses when they are relevant and helpful. Google says it is fine to take part in discussions about your products and field. How you do it matters.</p>
         <div className="post-table"><table>
           <thead><tr><th>Do</th><th>Do not</th></tr></thead>
@@ -185,7 +202,7 @@ const stories: Record<string, Story> = {
       </section>
 
       <section id="loyalty">
-        <h2>7. Give people a way back</h2>
+        <h2>7. Turn one visit into a favourite</h2>
         <p>Being mentioned once is useful. Being chosen again is better. <A href="/seo-news/google-favorites-preferred-sources-follow">Google Favorites</A> lets readers say they want more from you. For those readers, your pages are more likely to appear as supporting links in AI Overviews and AI Mode, marked with a badge. It is not a boost for everyone else.</p>
         <p>Google says use of Preferred Sources, now part of Favorites, grew more than seven times this year, and people are twice as likely to click through to those sites. Your results may differ.</p>
         <p>Adding the button takes two lines. Put the script in your page head and the container where the button should appear:</p>
@@ -196,7 +213,7 @@ const stories: Record<string, Story> = {
       </section>
 
       <section id="skip">
-        <h2>What you can skip</h2>
+        <h2>Stop wasting money on these</h2>
         <p>Save your time and budget. Google’s <A href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">AI optimization guide</A> says you do not need to:</p>
         <ul className="post-list">
           <li>create llms.txt or other special AI files for Google Search;</li>
@@ -210,7 +227,7 @@ const stories: Record<string, Story> = {
       </section>
 
       <section id="plan">
-        <h2>Your 30-day plan</h2>
+        <h2>Your next 30 days, week by week</h2>
         <Shot name="thirty-day-plan" alt="Four-week plan: fix access and save a baseline, improve five pages, show up on other platforms, then add loyalty features and review" caption="A suggested order of work. It is our recommendation, not a Google requirement." />
         <div className="post-table"><table>
           <thead><tr><th>When</th><th>Do this</th><th>Finish with</th></tr></thead>
@@ -225,7 +242,7 @@ const stories: Record<string, Story> = {
       </section>
 
       <section id="checklist">
-        <h2>Free Excel checklist: get ready to be cited</h2>
+        <h2>Take the checklist and start today</h2>
         <p>The workbook turns this guide into work you can assign. It includes:</p>
         <ul className="post-list">
           <li>30 tasks with priority, owner, status and where each rule comes from;</li>

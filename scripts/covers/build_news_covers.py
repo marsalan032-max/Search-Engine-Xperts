@@ -17,6 +17,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
+CUSTOM = {'how-to-be-heard-ai-search-conversation'}  # hand-designed covers, never overwritten
 OUT = ROOT / 'public' / 'images' / 'news'
 FONTS = ROOT / 'public' / 'fonts'
 
@@ -71,7 +72,7 @@ h1{{margin:0;font-size:{size}px;line-height:1.08;font-weight:600;letter-spacing:
 
 
 def main(ids):
-    updates = [u for u in load_news() if not ids or u['id'] in ids]
+    updates = [u for u in load_news() if (not ids or u['id'] in ids) and u['id'] not in CUSTOM]
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get('CHROME_PATH') or None)
